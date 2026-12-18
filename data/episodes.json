@@ -1,0 +1,460 @@
+[
+  {
+    "id": "short-01-wc-alltime-scorer",
+    "format": "short",
+    "kind": "quiz",
+    "title": "Who Holds the All-Time World Cup Goal Record Now?",
+    "summary": "Can you name the men's FIFA World Cup all-time top goalscorer after the 2026 tournament?",
+    "tags": ["football", "worldcup", "fifa", "footballquiz", "shorts"],
+    "scenes": [
+      {
+        "role": "hook",
+        "badge": "WORLD CUP QUIZ",
+        "headline": "Who Is Now the World Cup Top Scorer?",
+        "body": "Miroslav Klose's 16-goal record was finally shattered in 2026.",
+        "narration": "Miroslav Klose held the men's World Cup scoring record for over a decade, until 2026 changed history. Can you name the new king?",
+        "min_duration": 4.0
+      },
+      {
+        "role": "clue",
+        "badge": "CLUE 1",
+        "headline": "22 Goals in 22 Matches",
+        "body": "He reached the milestone across just three World Cup tournaments.",
+        "narration": "Clue one. He reached an incredible 22 goals in just 22 World Cup appearances.",
+        "min_duration": 3.5
+      },
+      {
+        "role": "countdown",
+        "badge": "CLUE 2",
+        "headline": "Two Straight Golden Boots",
+        "body": "Scored a World Cup Final hat-trick in 2022 and led France again in 2026.",
+        "narration": "Clue two. He scored a World Cup Final hat-trick in 2022 and claimed back-to-back Golden Boots. Lock in your answer.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "reveal",
+        "badge": "ANSWER",
+        "headline": "Kylian Mbappe (22 Goals)",
+        "body": "Ahead of Lionel Messi on 21 World Cup goals and Klose on 16.",
+        "narration": "The answer is Kylian Mbappe with 22 World Cup goals, just one ahead of Lionel Messi on 21.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "outro",
+        "badge": "YOUR SCORE?",
+        "headline": "Did You Guess Before Clue 2?",
+        "body": "Comment your score below and subscribe to fifalife for daily football quizzes.",
+        "narration": "Did you get it before clue two? Drop your guess in the comments and subscribe to fifalife for the next quiz.",
+        "min_duration": 3.5
+      }
+    ]
+  },
+  {
+    "id": "short-02-wc-2026-champion",
+    "format": "short",
+    "kind": "fact",
+    "title": "How Spain Won the 2026 FIFA World Cup Final",
+    "summary": "A quick breakdown of the 2026 FIFA World Cup Final between Spain and Argentina.",
+    "tags": ["spain", "worldcup2026", "football", "fifa", "shorts"],
+    "scenes": [
+      {
+        "role": "hook",
+        "badge": "2026 RECAP",
+        "headline": "Who Lifted the 2026 World Cup Trophy?",
+        "body": "It took extra time in a tense showdown against defending champions Argentina.",
+        "narration": "The 2026 World Cup Final went right to the wire against defending champions Argentina. Remember how it ended?",
+        "min_duration": 4.0
+      },
+      {
+        "role": "fact",
+        "badge": "FINAL SCORE",
+        "headline": "Spain 1 - 0 Argentina (AET)",
+        "body": "La Roja kept a clean sheet for 120 minutes to win their second World Cup.",
+        "narration": "Spain defeated Argentina one nil after extra time, holding firm across 120 intense minutes.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "reveal",
+        "badge": "HISTORY MADE",
+        "headline": "2010 and 2026 Champions",
+        "body": "Spain ended a 16-year wait since their first World Cup triumph in South Africa.",
+        "narration": "Sixteen years after 2010 in South Africa, Spain claimed their second World Cup star.",
+        "min_duration": 3.5
+      },
+      {
+        "role": "outro",
+        "badge": "DEBATE",
+        "headline": "Best World Cup Final Ever?",
+        "body": "Tell us your favorite World Cup Final memory in the comments.",
+        "narration": "Was 2026 better than 2022? Let us know in the comments and follow fifalife.",
+        "min_duration": 3.5
+      }
+    ]
+  },
+  {
+    "id": "short-03-ballon-dor-2024-2026",
+    "format": "short",
+    "kind": "quiz",
+    "title": "Name All 3 Ballon d'Or Winners From 2024 to 2026",
+    "summary": "Can you name the three different Ballon d'Or winners from 2024, 2025, and 2026?",
+    "tags": ["ballondor", "football", "harrykane", "fifa", "shorts"],
+    "scenes": [
+      {
+        "role": "hook",
+        "badge": "TRIPLE QUIZ",
+        "headline": "Name the Last 3 Ballon d'Or Winners",
+        "body": "Three completely different stars won in 2024, 2025, and 2026.",
+        "narration": "Only true football fans can name all three Ballon d'Or winners from 2024 to 2026 without pausing.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "clue",
+        "badge": "2024 & 2025",
+        "headline": "2024: Rodri  |  2025: Ousmane Dembele",
+        "body": "Rodri broke through in 2024 before Dembele powered PSG in 2025.",
+        "narration": "2024 went to Spanish midfield anchor Rodri. 2025 belonged to Ousmane Dembele.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "countdown",
+        "badge": "2026 CLUE",
+        "headline": "Who Won the 2026 Ballon d'Or?",
+        "body": "England's all-time top striker finally claimed football's biggest individual prize.",
+        "narration": "Now for 2026. This prolific English striker finally captured the golden ball. Three, two, one.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "reveal",
+        "badge": "2026 WINNER",
+        "headline": "Harry Kane (2026 Ballon d'Or)",
+        "body": "Rodri (2024), Dembele (2025), and Harry Kane (2026).",
+        "narration": "It was Harry Kane in 2026. How many out of three did you get right?",
+        "min_duration": 3.5
+      }
+    ]
+  },
+  {
+    "id": "short-04-ucl-psg-back-to-back",
+    "format": "short",
+    "kind": "fact",
+    "title": "Which Club Won Back-to-Back Champions League Titles in 2025 and 2026?",
+    "summary": "A look at Paris Saint-Germain's back-to-back UEFA Champions League wins in 2025 and 2026.",
+    "tags": ["championsleague", "psg", "football", "ucl", "shorts"],
+    "scenes": [
+      {
+        "role": "hook",
+        "badge": "UCL QUIZ",
+        "headline": "Who Won UCL Back-to-Back in 2025 & 2026?",
+        "body": "For decades they chased their first title — then won two in a row.",
+        "narration": "For years critics said this European giant could never lift the Champions League. Then they won it back-to-back in 2025 and 2026.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "reveal",
+        "badge": "THE CLUB",
+        "headline": "Paris Saint-Germain (2025 & 2026)",
+        "body": "PSG lifted the trophy in 2024-25 and defended their European crown in 2025-26.",
+        "narration": "The club is Paris Saint-Germain, conquering Europe in both 2025 and 2026.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "fact",
+        "badge": "ALL-TIME KINGS",
+        "headline": "Real Madrid Still Leads With 15+ Titles",
+        "body": "Real Madrid also remains the only club with a three-peat in 2016, 2017, and 2018.",
+        "narration": "Even with PSG's double, Real Madrid still towers over Europe with over 15 titles and their 2016 to 2018 three-peat.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "outro",
+        "badge": "PREDICT",
+        "headline": "Who Wins the Next Champions League?",
+        "body": "Drop your favorite club in the comments and subscribe to fifalife.",
+        "narration": "Who lifts the next Champions League trophy? Comment your club below and subscribe to fifalife.",
+        "min_duration": 3.5
+      }
+    ]
+  },
+  {
+    "id": "short-05-messi-91-goals",
+    "format": "short",
+    "kind": "fact",
+    "title": "Why Messi's 91 Goals in 2012 Might Never Be Broken",
+    "summary": "Breaking down Lionel Messi's historic 91-goal calendar year in 2012 and his 8 Ballon d'Or awards.",
+    "tags": ["messi", "footballrecords", "fifa", "football", "shorts"],
+    "scenes": [
+      {
+        "role": "hook",
+        "badge": "UNBREAKABLE RECORD",
+        "headline": "91 Goals in One Calendar Year",
+        "body": "Most strikers celebrate 30 goals a season. Messi tripled it in 2012.",
+        "narration": "Ninety-one goals in a single calendar year. That is why Lionel Messi's 2012 run remains the hardest scoring record in football.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "fact",
+        "badge": "THE NUMBERS",
+        "headline": "79 for Barcelona + 12 for Argentina",
+        "body": "He passed Gerd Muller's 85-goal mark and set a Guinness World Record.",
+        "narration": "In 2012, Messi scored 79 goals for Barcelona and 12 for Argentina, shattering Gerd Muller's iconic mark of 85.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "reveal",
+        "badge": "CAREER TOTALS",
+        "headline": "8 Ballon d'Ors & 672 Barca Goals",
+        "body": "Plus 21 career World Cup goals across six tournaments from 2006 to 2026.",
+        "narration": "Pair that with 8 Ballon d'Or awards, 672 Barcelona goals, and 21 World Cup goals across six tournaments.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "outro",
+        "badge": "YOUR TAKE",
+        "headline": "Can Anyone Ever Hit 92 Goals?",
+        "body": "Yes or No in the comments — subscribe to fifalife for more records.",
+        "narration": "Will any modern striker ever score 92 in one year? Comment yes or no and subscribe to fifalife.",
+        "min_duration": 3.5
+      }
+    ]
+  },
+  {
+    "id": "short-06-just-fontaine-13",
+    "format": "short",
+    "kind": "quiz",
+    "title": "The 1958 World Cup Record Still Untouched in 2026",
+    "summary": "Can you guess who scored 13 goals in a single FIFA World Cup tournament in 1958?",
+    "tags": ["worldcup", "footballhistory", "quiz", "fifa", "shorts"],
+    "scenes": [
+      {
+        "role": "hook",
+        "badge": "HISTORY QUIZ",
+        "headline": "13 Goals in Just 6 World Cup Matches",
+        "body": "Even Mbappe and Messi have never beaten this single-tournament mark.",
+        "narration": "Twenty-two career goals broke the all-time World Cup mark, yet nobody has touched this single-tournament record from 1958.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "clue",
+        "badge": "CLUE 1",
+        "headline": "Scored in Every Game in 1958",
+        "body": "He played for France and finished with 4 goals in the third-place match.",
+        "narration": "Clue one. He wore blue for France and scored in every single match of the 1958 World Cup in Sweden.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "reveal",
+        "badge": "THE LEGEND",
+        "headline": "Just Fontaine (13 Goals in 1958)",
+        "body": "An average of 2.17 goals per match — untouched for nearly 70 years.",
+        "narration": "The answer is French legend Just Fontaine, with 13 goals in just six games back in 1958.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "outro",
+        "badge": "SHARE IT",
+        "headline": "Knew This Without Searching?",
+        "body": "Subscribe to fifalife for classic and modern World Cup trivia.",
+        "narration": "If you knew Just Fontaine right away, drop a trophy emoji in the comments and subscribe to fifalife.",
+        "min_duration": 3.5
+      }
+    ]
+  },
+  {
+    "id": "short-07-pele-three-world-cups",
+    "format": "short",
+    "kind": "fact",
+    "title": "Why Only One Player Has Ever Won 3 FIFA World Cups",
+    "summary": "Celebrating Pele's unmatched record of winning three FIFA World Cup trophies in 1958, 1962, and 1970.",
+    "tags": ["pele", "brazil", "worldcup", "football", "shorts"],
+    "scenes": [
+      {
+        "role": "hook",
+        "badge": "THE KING",
+        "headline": "Only ONE Player Won 3 World Cups",
+        "body": "Not Messi, not Mbappe, not Ronaldo, not Zidane — only one man did it.",
+        "narration": "Dozens of superstars have lifted the World Cup, yet in almost 100 years of football history, only one player has won it three times.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "fact",
+        "badge": "THE YEARS",
+        "headline": "1958  •  1962  •  1970",
+        "body": "Pele burst onto the scene at age 17 in 1958 and mastered Mexico 1970.",
+        "narration": "In 1958 as a 17-year-old teenager, again in 1962, and in dazzling fashion in 1970 with Brazil.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "outro",
+        "badge": "QUESTION",
+        "headline": "Will Anyone Ever Match Pele's 3?",
+        "body": "Who has the best shot in 2030? Comment below and follow fifalife.",
+        "narration": "Could a young star ever catch Pele with three World Cups? Share your pick in the comments.",
+        "min_duration": 3.5
+      }
+    ]
+  },
+  {
+    "id": "short-08-real-madrid-five-peat",
+    "format": "short",
+    "kind": "fact",
+    "title": "Real Madrid's Forgotten 5-in-a-Row European Cup Streak",
+    "summary": "Before their 2016-2018 Champions League three-peat, Real Madrid won the first five European Cups ever played.",
+    "tags": ["realmadrid", "championsleague", "footballhistory", "fifa", "shorts"],
+    "scenes": [
+      {
+        "role": "hook",
+        "badge": "EUROPEAN ROYALTY",
+        "headline": "5 European Cups in a Row (1956-1960)",
+        "body": "Before the modern three-peat, Real Madrid won the very first five editions.",
+        "narration": "Everyone remembers Real Madrid's 2016 to 2018 three-peat, but their 1950s streak is even crazier.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "fact",
+        "badge": "THE STREAK",
+        "headline": "1956, 1957, 1958, 1959, 1960",
+        "body": "Led by Alfredo Di Stefano and Ferenc Puskas, capped by a 7-3 final in 1960.",
+        "narration": "From 1956 to 1960, Alfredo Di Stefano and Ferenc Puskas powered Madrid to five straight titles, finishing with a 7-3 final.",
+        "min_duration": 4.5
+      },
+      {
+        "role": "outro",
+        "badge": "YOUR VOTE",
+        "headline": "Greatest Club Dynasty Ever?",
+        "body": "Comment your greatest club team of all time and subscribe to fifalife.",
+        "narration": "Is 1950s Madrid the greatest club dynasty ever? Tell us in the comments and subscribe to fifalife.",
+        "min_duration": 3.5
+      }
+    ]
+  },
+  {
+    "id": "long-01-ultimate-football-quiz",
+    "format": "long",
+    "kind": "compilation",
+    "title": "Ultimate Football Quiz 2026: 6 Hard Questions Only Real Fans Know",
+    "summary": "Test your football IQ across 6 timed rounds covering the 2026 World Cup, Ballon d'Or winners, Champions League history, and unbreakable records.",
+    "tags": ["footballquiz", "worldcup2026", "ballondor", "championsleague", "fifa"],
+    "scenes": [
+      {
+        "role": "hook",
+        "badge": "FULL QUIZ",
+        "headline": "Ultimate Football Quiz: 6 Rounds",
+        "body": "Keep score as you go — 5 or 6 means you know ball.",
+        "narration": "Welcome to fifalife. Today you have six football questions across World Cup history, Champions League dynasties, and 2026 milestones. Keep count of your score.",
+        "min_duration": 5.0
+      },
+      {
+        "role": "clue",
+        "badge": "ROUND 1 OF 6",
+        "headline": "All-Time Men's World Cup Top Scorer?",
+        "body": "A) Miroslav Klose   B) Kylian Mbappe   C) Lionel Messi   D) Ronaldo Nazario",
+        "narration": "Round one. Who holds the all-time men's FIFA World Cup goalscoring record after the 2026 tournament? Klose, Mbappe, Messi, or Ronaldo Nazario?",
+        "min_duration": 6.0
+      },
+      {
+        "role": "countdown",
+        "badge": "THINK FAST",
+        "headline": "Lock In Round 1...",
+        "body": "Hint: He scored a World Cup Final hat-trick in 2022.",
+        "narration": "Five seconds to lock it in. Hint: he scored a hat-trick in the 2022 final.",
+        "min_duration": 4.0
+      },
+      {
+        "role": "reveal",
+        "badge": "ROUND 1 ANSWER",
+        "headline": "B) Kylian Mbappe — 22 Goals",
+        "body": "Mbappe finished the 2026 World Cup with 22 goals, ahead of Messi on 21 and Klose on 16.",
+        "narration": "The answer is B, Kylian Mbappe with 22 World Cup goals, just ahead of Lionel Messi on 21.",
+        "min_duration": 5.0
+      },
+      {
+        "role": "clue",
+        "badge": "ROUND 2 OF 6",
+        "headline": "Who Won the 2026 FIFA World Cup Final?",
+        "body": "A) France   B) Argentina   C) Spain   D) Brazil",
+        "narration": "Round two. Which nation defeated Argentina one nil after extra time to win the 2026 FIFA World Cup? France, Argentina, Spain, or Brazil?",
+        "min_duration": 6.0
+      },
+      {
+        "role": "reveal",
+        "badge": "ROUND 2 ANSWER",
+        "headline": "C) Spain (1 - 0 AET vs Argentina)",
+        "body": "Spain captured their second World Cup trophy, 16 years after South Africa 2010.",
+        "narration": "The answer is C, Spain, winning one nil in extra time for their second World Cup title.",
+        "min_duration": 5.0
+      },
+      {
+        "role": "clue",
+        "badge": "ROUND 3 OF 6",
+        "headline": "Who Won the 2026 Ballon d'Or?",
+        "body": "A) Rodri   B) Ousmane Dembele   C) Harry Kane   D) Jude Bellingham",
+        "narration": "Round three. Rodri won in 2024 and Ousmane Dembele won in 2025. Who lifted the 2026 Ballon d'Or?",
+        "min_duration": 6.0
+      },
+      {
+        "role": "reveal",
+        "badge": "ROUND 3 ANSWER",
+        "headline": "C) Harry Kane (2026 Winner)",
+        "body": "Lionel Messi still holds the all-time Ballon d'Or record with 8 trophies.",
+        "narration": "The answer is C, Harry Kane, while Lionel Messi still leads all-time with 8 Ballon d'Or awards.",
+        "min_duration": 5.0
+      },
+      {
+        "role": "clue",
+        "badge": "ROUND 4 OF 6",
+        "headline": "Which Club Won Both the 2025 & 2026 UCL?",
+        "body": "A) Real Madrid   B) Paris Saint-Germain   C) Manchester City   D) Inter Milan",
+        "narration": "Round four. Which club went back-to-back in the UEFA Champions League in 2025 and 2026?",
+        "min_duration": 6.0
+      },
+      {
+        "role": "reveal",
+        "badge": "ROUND 4 ANSWER",
+        "headline": "B) Paris Saint-Germain",
+        "body": "PSG lifted the trophy in 2025 and defended it in 2026, while Real Madrid still leads overall.",
+        "narration": "It was B, Paris Saint-Germain, winning back-to-back European crowns.",
+        "min_duration": 5.0
+      },
+      {
+        "role": "clue",
+        "badge": "ROUND 5 OF 6",
+        "headline": "Most Goals in a Single World Cup Tournament?",
+        "body": "A) 9 Goals   B) 11 Goals   C) 13 Goals   D) 15 Goals",
+        "narration": "Round five. How many goals did Just Fontaine score in just one World Cup tournament back in 1958?",
+        "min_duration": 6.0
+      },
+      {
+        "role": "reveal",
+        "badge": "ROUND 5 ANSWER",
+        "headline": "C) 13 Goals by Just Fontaine",
+        "body": "Scored in only 6 matches for France in 1958 — still untouched nearly 70 years later.",
+        "narration": "The answer is C, 13 goals in six games, a record Just Fontaine has held since 1958.",
+        "min_duration": 5.0
+      },
+      {
+        "role": "clue",
+        "badge": "ROUND 6 OF 6",
+        "headline": "How Many World Cups Did Pele Win?",
+        "body": "A) 2 World Cups   B) 3 World Cups   C) 4 World Cups   D) 1 World Cup",
+        "narration": "Final round. Pele remains the only player ever to win how many FIFA World Cups?",
+        "min_duration": 5.5
+      },
+      {
+        "role": "reveal",
+        "badge": "ROUND 6 ANSWER",
+        "headline": "B) 3 World Cups (1958, 1962, 1970)",
+        "body": "A milestone no other footballer in history has matched.",
+        "narration": "The answer is B, three World Cups with Brazil in 1958, 1962, and 1970.",
+        "min_duration": 5.0
+      },
+      {
+        "role": "outro",
+        "badge": "FINAL SCORE",
+        "headline": "How Many Out of 6 Did You Score?",
+        "body": "Comment your score out of 6 and subscribe to fifalife for weekly quizzes.",
+        "narration": "Tally up your points and comment your score out of six below. Subscribe to fifalife for the next challenge.",
+        "min_duration": 4.5
+      }
+    ]
+  }
+]
