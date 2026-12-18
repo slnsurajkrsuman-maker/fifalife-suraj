@@ -28,22 +28,39 @@ class TestTopicBanksAndDuplicatePrevention(unittest.TestCase):
     def test_cloud_and_long_topic_banks_valid(self) -> None:
         shorts = json.loads((PROJECT_ROOT / "cloud_topics_bank.json").read_text(encoding="utf-8"))
         longs = json.loads((PROJECT_ROOT / "long_topics_bank.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(shorts), 10)
-        self.assertGreaterEqual(len(longs), 2)
+        self.assertGreaterEqual(len(shorts), 28)
+        self.assertGreaterEqual(len(longs), 8)
+
+        scenes_dir = PROJECT_ROOT / "shared_assets" / "football_scenes"
+        seen_ids: set[str] = set()
+        seen_titles: set[str] = set()
 
         for item in shorts:
+            self.assertNotIn(item["id"], seen_ids)
+            self.assertNotIn(item["yt_title"], seen_titles)
+            seen_ids.add(item["id"])
+            seen_titles.add(item["yt_title"])
             self.assertEqual(item["category_id"], "17")
             self.assertLessEqual(len(item["yt_title"]), 100)
             self.assertEqual(
                 set(item["beats"].keys()),
                 {"hook", "setup", "escalate", "panic", "twist", "cta"},
             )
+            for img in item.get("p1_imgs", []) + item.get("p2_imgs", []):
+                self.assertTrue((scenes_dir / img).is_file(), f"Missing scene image {img}")
 
         for item in longs:
+            self.assertNotIn(item["id"], seen_ids)
+            self.assertNotIn(item["yt_title"], seen_titles)
+            seen_ids.add(item["id"])
+            seen_titles.add(item["yt_title"])
             self.assertEqual(item["category_id"], "17")
             self.assertLessEqual(len(item["yt_title"]), 100)
             self.assertGreaterEqual(len(item["segments"]), 5)
             self.assertIn("{CHAPTERS}", item["yt_description"])
+            self.assertTrue((scenes_dir / item["thumbnail_img"]).is_file())
+            for seg in item["segments"]:
+                self.assertTrue((scenes_dir / seg["img"]).is_file(), f"Missing scene image {seg['img']}")
 
     def test_select_next_topic_skips_done_and_registry(self) -> None:
         bank = [
