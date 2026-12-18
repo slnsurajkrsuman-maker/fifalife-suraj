@@ -34,6 +34,17 @@
       "publish_verified": true,
       "verified_via": "youtube_videos_insert_api",
       "published_at_utc": "2026-12-18T11:16:42.363588+00:00"
+    },
+    {
+      "topic_id": "fl_kane_2026_ballon_dor",
+      "mode": "short",
+      "yt_title": "Can You Name All 3 Ballon d'Or Winners From 2024 to 2026?",
+      "youtube_video_id": "5fflQQ6RedY",
+      "youtube_url": "https://www.youtube.com/watch?v=5fflQQ6RedY",
+      "privacy": "public",
+      "publish_verified": true,
+      "verified_via": "youtube_videos_insert_api",
+      "published_at_utc": "2026-12-18T14:22:01.277849+00:00"
     }
   ]
 }
