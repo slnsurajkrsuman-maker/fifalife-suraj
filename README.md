@@ -1,61 +1,25 @@
-# @fifalife-suraj Automation Pipeline
+# `@fifalife-suraj` (`fifalife`) Cloud Automation
 
-Zero-cost, original football & FIFA quiz/record video pipeline designed for **`fifalife` (`@fifalife-suraj`)**, running on **1 GitHub account** via **GitHub Actions** + **FFmpeg** + **YouTube Data API v3**.
+Football & FIFA Shorts + Long-Form Documentary/Quiz automation matching the 4-workflow architecture of `@unsolvedscience_suraj` and `@TheWealthLab-Suraj`.
 
-## Why This Pipeline Is Built This Way
-* **100% Original Graphics & Audio:** Renders animated 9:16 Shorts (`1080x1920`) and 16:9 Long-form quizzes (`1920x1080`) using FFmpeg + original synthesized stadium audio beds + neural TTS (`edge-tts`), avoiding copyrighted broadcast clips and copyrighted background tracks.
-* **Clean Metadata:** Uses concise titles, spaced hashtags, and educational descriptions (fixing unspaced transcript titles and empty descriptions).
-* **Safe Default Privacy (`private`):** Newly created, unverified Google Cloud projects automatically restrict `videos.insert` API uploads to `private` mode until Google approves an official API compliance audit. Videos land safely in YouTube Studio as private drafts for one-click review/publish.
+## Architecture (Parity with Your Other 2 Channels)
+* **Daily Shorts (`daily_shorts.yml`):** 2 US/Global Prime-Time Shorts/day (`15:15 UTC`, `00:15 UTC`), plus an adaptive 3rd slot (`03:15 UTC`) unlocked automatically by `performance_gate.py` once Shorts retention reaches `>= 70%` and engagement `>= 4%`.
+* **Alternate-Day Longs (`alternate_long.yml`):** Tue/Thu/Sat (`22:45 UTC`) 1080p Football History/Records documentaries (`generate_long.py`) with word-highlighted `.ass` captions, `-14 LUFS` mastered audio (`hk_audio.py`), chapters, and `1280x720` `thumbnail.jpg`.
+* **Daily Progress & Failure Monitor (`daily_progress_report.yml`):** `check_channel_alarm.py` inspects GitHub Actions health, YouTube RSS (`UCtA_SV-25hvz4p0P-YD2wPA`), and queue depths, writing `progress_reports/YYYY-MM-DD.md` + `latest_status.md` and opening GitHub `[FAILURE ALERT]` issues on failures.
+* **Auto-Clean Storage (`cleanup_published_storage.yml`):** `cleanup_published_storage.py` deletes CI artifacts and aged local folders `>= 3h` after verified upload while preserving `published_registry.json`.
 
-## Project Structure
-* `data/episodes.json` — Curated football & FIFA quiz/record queue (Shorts + Long-form).
-* `state/published.json` — Tracks uploaded episode IDs so nothing duplicates.
-* `src/fifalife/` — Modular config, episode validation, audio synthesizer, FFmpeg renderer, and YouTube uploader.
-* `scripts/auth_setup.py` — One-time local OAuth login helper to connect `@fifalife-suraj`.
-* `scripts/run_pipeline.py` — Local & CI CLI entrypoint (`--dry-run` or `--upload`).
-* `.github/workflows/automate-channel.yml` — Scheduled Mon/Wed/Fri + manual GitHub Actions workflow.
-
----
-
-## Step-by-Step Setup to Connect `@fifalife-suraj`
-
-### 1. Create 1 GitHub Repository (Zero Cost)
-Push this folder to **one** repository under your single GitHub account (private repos include 2,000 free Linux Actions minutes/month; public repos are unmetered—never put `client_secret.json` or tokens into git).
-
-### 2. Enable YouTube Data API v3 in Google Cloud Console
-1. Sign in to [Google Cloud Console](https://console.cloud.google.com/) with the Google Account that owns **`@fifalife-suraj`**.
-2. Create a new project (e.g. `fifalife-suraj-automation`).
-3. Go to **APIs & Services → Library**, search **YouTube Data API v3**, and click **Enable**.
-4. Go to **APIs & Services → OAuth consent screen**:
-   * Choose **External** (or Testing mode), fill in app name/email, and add your own Google email under **Test users**.
-5. Go to **APIs & Services → Credentials → Create Credentials → OAuth client ID**:
-   * Application type: **Desktop app**.
-   * Download the `client_secret_*.json` file locally (keep it outside the repo or ignored by `.gitignore`).
-
-### 3. Generate Your Refresh Token Locally
-Run once on your PC:
-```bash
-python scripts/auth_setup.py --client-secret C:\path\to\client_secret.json
-```
-When the browser opens:
-* Sign in and **select the `fifalife` (`@fifalife-suraj`) channel** on the brand/channel picker.
-* Confirm the terminal prints `Channel Handle: @fifalife-suraj`.
-* Copy the three printed values (`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`).
-
-### 4. Add GitHub Repository Secrets
-In your GitHub repo go to **Settings → Secrets and variables → Actions → New repository secret** and add:
-* `YT_CLIENT_ID`
-* `YT_CLIENT_SECRET`
-* `YT_REFRESH_TOKEN`
-
-### 5. Test and Run
-* **Test locally (no upload):**
-  ```bash
-  python scripts/run_pipeline.py --format short --dry-run
-  ```
-* **Run in GitHub Actions:** Go to **Actions → Automate fifalife-suraj YouTube Channel → Run workflow** (try `dry_run: true` first to download and preview the MP4 artifact, then run with `dry_run: false`).
-
-## Running Tests
-```bash
+## Local Render Test
+```powershell
+python cloud_run_next.py --mode short --dry-run --offline-audio
+python cloud_run_next.py --mode long --dry-run --offline-audio
 python -m unittest discover -s tests -v
 ```
+
+## Connecting `@fifalife-suraj` & GitHub
+1. Put `client_secret.json` (from Google Cloud Console with **YouTube Data API v3** enabled) inside this folder (gitignored).
+2. Run OAuth setup and sync secrets to your GitHub repo:
+   ```powershell
+   python upload_youtube.py --auth-only --reauth --client-secrets client_secret.json --sync-gh-repo <owner>/<repo>
+   ```
+   Choose **`fifalife` (`@fifalife-suraj`)** on the Google consent screen so `UCtA_SV-25hvz4p0P-YD2wPA` is verified.
+3. Optional: Once your Google Cloud OAuth app is audited/in production, set GitHub Repository Variable `YT_PRIVACY=public` (defaults safely to `private` until audited).

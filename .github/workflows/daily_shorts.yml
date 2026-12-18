@@ -1,0 +1,100 @@
+name: Daily YouTube Shorts Cloud Automation
+
+on:
+  schedule:
+    # US / Global Prime-Time Schedule for @fifalife-suraj (staggered after Channels #1 & #2)
+    # Slot 1: 15:15 UTC = 10:15 AM EST / 8:45 PM IST
+    - cron: '15 15 * * *'
+    # Slot 2: 00:15 UTC = 7:15 PM EST / 5:45 AM IST
+    - cron: '15 0 * * *'
+    # Slot 3 (Adaptive Gate >=70% retention): 03:15 UTC = 10:15 PM EST / 8:45 AM IST
+    - cron: '15 3 * * *'
+  workflow_dispatch:
+    inputs:
+      privacy:
+        description: "Upload privacy status (private recommended unless Google Cloud app is audited)"
+        required: false
+        default: "private"
+        type: choice
+        options:
+          - private
+          - unlisted
+          - public
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  generate-and-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check adaptive 2-3 Shorts retention gate
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python performance_gate.py --force
+          else
+            python performance_gate.py
+          fi
+
+      - name: Install FFmpeg and typography fonts
+        if: steps.gate.outputs.should_run == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-freefont-ttf fonts-noto-core
+
+      - name: Install Python dependencies
+        if: steps.gate.outputs.should_run == 'true'
+        run: |
+          pip install --no-cache-dir -r requirements.txt
+
+      - name: Generate Football Short & Upload to @fifalife-suraj
+        if: steps.gate.outputs.should_run == 'true'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ github.event.inputs.privacy || vars.YT_PRIVACY || 'private' }}
+        run: |
+          python cloud_run_next.py --mode short
+
+      - name: Upload rendered Short & metadata Artifact
+        if: steps.gate.outputs.should_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-short-fifalife-${{ github.run_number }}
+          path: |
+            ready-to-upload/**/short.mp4
+            ready-to-upload/**/youtube_upload_pack.md
+          retention-days: 1
+
+      - name: Commit updated topic state & duplicate prevention ledger
+        if: steps.gate.outputs.should_run == 'true'
+        run: |
+          git config user.name "fifalife-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add cloud_topics_state.json published_registry.json
+          git commit -m "chore: update generated short topic state & published registry" || echo "No state change"
+          git pull --rebase origin main || true
+          git push || echo "Skip push if no changes"
+
+      - name: Raise instant failure alarm on GitHub
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --repo "${{ github.repository }}" \
+            --title "[FAILURE ALERT] fifalife Shorts workflow failed (run ${{ github.run_id }})" \
+            --body "Daily Shorts automation for @fifalife-suraj failed on event \`${{ github.event_name }}\`.\n\nInspect logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

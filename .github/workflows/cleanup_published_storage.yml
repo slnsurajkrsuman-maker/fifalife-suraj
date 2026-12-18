@@ -1,0 +1,42 @@
+name: Auto-Clean Published Storage (3h Retention)
+
+on:
+  schedule:
+    - cron: '5 19 * * *'
+    - cron: '55 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  issues: write
+
+jobs:
+  cleanup-cloud-storage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Prune published CI video artifacts older than 3 hours
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python cleanup_published_storage.py --mode cloud --max-age-hours 3.0
+
+      - name: Raise alarm if storage cleanup crashed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --repo "${{ github.repository }}" \
+            --title "[FAILURE ALERT] fifalife Storage Cleanup failed (run ${{ github.run_id }})" \
+            --body "Storage cleanup failed on event \`${{ github.event_name }}\`. Logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

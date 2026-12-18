@@ -1,0 +1,60 @@
+name: Daily Progress Report & Failure Alarm
+
+on:
+  schedule:
+    # 09:15 UTC = 02:45 PM IST daily (staggered 10m after Channel #2)
+    - cron: '15 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+  issues: write
+
+jobs:
+  progress-and-alarm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Progress & Failure Monitor
+        id: monitor
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python check_channel_alarm.py --mode cloud-report
+
+      - name: Upload daily progress report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: channel-progress-fifalife-${{ github.run_number }}
+          path: |
+            progress_reports/*.md
+          retention-days: 14
+
+      - name: Commit daily progress report
+        run: |
+          git config user.name "fifalife-monitor"
+          git config user.email "actions@users.noreply.github.com"
+          git add progress_reports/
+          git commit -m "chore: daily progress report (${{ steps.monitor.outputs.alarm_status }})" || echo "No report change"
+          git pull --rebase origin main || true
+          git push || echo "Skip push if no changes"
+
+      - name: Raise alarm if monitor workflow crashed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --repo "${{ github.repository }}" \
+            --title "[FAILURE ALERT] fifalife Progress Monitor failed (run ${{ github.run_id }})" \
+            --body "Progress monitor crashed. Logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

@@ -1,0 +1,82 @@
+name: Alternate-Day Football Long Video Automation
+
+on:
+  schedule:
+    # 22:45 UTC = 5:45 PM EST on Tue, Thu, Sat (staggered 15m after Channel #2)
+    - cron: '45 22 * * 2,4,6'
+  workflow_dispatch:
+    inputs:
+      privacy:
+        description: "Upload privacy status (private recommended unless Google Cloud app is audited)"
+        required: false
+        default: "private"
+        type: choice
+        options:
+          - private
+          - unlisted
+          - public
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  generate-and-upload-long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install FFmpeg and FreeFont typography
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-freefont-ttf fonts-noto-core
+
+      - name: Install Python dependencies
+        run: |
+          pip install --no-cache-dir -r requirements.txt
+
+      - name: Generate Football Long Video & Upload to @fifalife-suraj
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ github.event.inputs.privacy || vars.YT_PRIVACY || 'private' }}
+        run: |
+          python cloud_run_next.py --mode long --bank long_topics_bank.json --state long_topics_state.json
+
+      - name: Upload rendered Long Video, Thumbnail & Metadata Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-long-fifalife-${{ github.run_number }}
+          path: |
+            ready-to-upload-long/**/long_video.mp4
+            ready-to-upload-long/**/thumbnail.jpg
+            ready-to-upload-long/**/youtube_upload_pack.md
+          retention-days: 1
+
+      - name: Commit updated long topic state & duplicate prevention ledger
+        run: |
+          git config user.name "fifalife-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add long_topics_state.json published_registry.json
+          git commit -m "chore: update generated long football state & published registry" || echo "No state change"
+          git pull --rebase origin main || true
+          git push || echo "Skip push if no changes"
+
+      - name: Raise instant failure alarm on GitHub
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --repo "${{ github.repository }}" \
+            --title "[FAILURE ALERT] fifalife Alternate Long failed (run ${{ github.run_id }})" \
+            --body "Alternate-Day Long automation for @fifalife-suraj failed. Logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

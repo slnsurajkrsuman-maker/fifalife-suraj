@@ -1,0 +1,27 @@
+{
+  "channel_id": "UCtA_SV-25hvz4p0P-YD2wPA",
+  "handle": "@fifalife-suraj",
+  "last_checked": "2026-12-18",
+  "daily_shorts_mode": "auto",
+  "baseline_shorts_per_day": 2,
+  "max_shorts_per_day": 3,
+  "boost_rules": {
+    "min_shorts_avg_view_pct": 70.0,
+    "min_engagement_rate_pct": 4.0
+  },
+  "observed_metrics": {
+    "lifetime_views": 7,
+    "estimated_minutes_watched": 0,
+    "avg_view_duration_sec": 0,
+    "overall_avg_view_pct": 0.0,
+    "shorts_feed_avg_view_pct": 0.0,
+    "shorts_feed_views": 0,
+    "yt_search_avg_view_pct": 0.0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "engagement_rate_pct": 0.0,
+    "subscribers": 1
+  },
+  "decision_note": "Target audience: Global & US Football / FIFA (English). Run 2 high-craft Shorts/day (10:15 AM EST & 7:15 PM EST) + Tue/Thu/Sat 5:45 PM EST Long Videos until Shorts retention crosses 70%+, then auto-unlock 3rd daily slot (10:15 PM EST)."
+}
