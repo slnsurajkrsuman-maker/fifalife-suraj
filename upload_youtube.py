@@ -21,6 +21,7 @@ TARGET_CHANNEL_ID = "UCtA_SV-25hvz4p0P-YD2wPA"
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/youtube.force-ssl",
 ]
 
 

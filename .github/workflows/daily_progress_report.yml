@@ -25,6 +25,17 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install YouTube API dependencies
+        run: pip install --no-cache-dir google-api-python-client google-auth google-auth-oauthlib
+
+      - name: Run YouTube Outlier Research, Zero-View Title Fix & Comment Q&A
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python youtube_growth_optimizer.py --mode all || true
+
       - name: Run Progress & Failure Monitor
         id: monitor
         env:
@@ -44,7 +55,7 @@ jobs:
         run: |
           git config user.name "fifalife-monitor"
           git config user.email "actions@users.noreply.github.com"
-          git add progress_reports/
+          git add progress_reports/ outlier_research.json title_experiments.json comment_engagement_state.json 2>/dev/null || git add progress_reports/
           git commit -m "chore: daily progress report (${{ steps.monitor.outputs.alarm_status }})" || echo "No report change"
           git pull --rebase origin main || true
           git push || echo "Skip push if no changes"

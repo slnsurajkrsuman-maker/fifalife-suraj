@@ -15,6 +15,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 import football_engine as E
+import script_enhancer as SE
 
 
 def _build_beats(cfg: dict) -> list[dict]:
@@ -58,6 +59,9 @@ def _render_beat(
     n_frames = seg["n_frames"]
     out_seg_rel = f"assets/segs/seg_{idx:02d}.mp4"
     out_seg = os.path.join(proj, out_seg_rel)
+    tpl = int(cfg.get("template_id", 0)) % 4
+    margin_v_map = {0: 430, 1: 520, 2: 580, 3: 470}
+    font_size_map = {0: 62, 1: 66, 2: 64, 3: 60}
 
     ass_rel = f"assets/seg_{idx:02d}.ass"
     E.write_segment_ass(
@@ -66,9 +70,9 @@ def _render_beat(
         dur,
         play_res_x=1080,
         play_res_y=1920,
-        font_size=62,
+        font_size=font_size_map[tpl],
         margin_lr=72,
-        margin_v=430,
+        margin_v=margin_v_map[tpl],
         max_words=4,
         max_chars=24,
         danger=danger,
@@ -78,7 +82,7 @@ def _render_beat(
 
     plate_rel = f"assets/plates/1440x2560_{b.get('grade', 'emerald')}_{b['img']}"
     D = f"{dur:.6f}"
-    m_mode = idx % 4
+    m_mode = (idx + tpl) % 4
     if m_mode == 0:
         crop = f"crop=1080:1920:'(iw-1080)*(0.15+0.70*(t/{D}))':'(ih-1920)*(0.45+0.08*sin(t*0.5))'"
     elif m_mode == 1:
@@ -91,24 +95,65 @@ def _render_beat(
     host_badge = E.esc_dt(cfg.get("host_badge", "SURAJ • FIFALIFE"))
     top_pill = E.esc_dt(b.get("pill", "FOOTBALL QUIZ"))
     bar_w = max(24, int(1080 * (idx + 1) / float(total_segs)))
+    accent_hex = {0: "0x10b981", 1: "0x38bdf8", 2: "0xf59e0b", 3: "0xa855f7"}[tpl]
 
-    filters = [
-        "format=yuv420p",
-        crop,
-        "drawbox=x=0:y=0:w=1080:h=360:color=0x040812@0.56:t=fill",
-        "drawbox=x=0:y=1360:w=1080:h=560:color=0x040812@0.68:t=fill",
-        # Host badge strip
-        "drawbox=x=180:y=136:w=720:h=68:color=0x060b14@0.88:t=fill",
-        "drawbox=x=180:y=136:w=720:h=68:color=0x10b981@0.70:t=2",
-        f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{host_badge}':x=276:y=156:fontsize=27:fontcolor=0xE2E8F0",
-        # Beat hook / clue pill
-        "drawbox=x=90:y=236:w=900:h=82:color=0x08131d@0.88:t=fill",
-        "drawbox=x=90:y=236:w=10:h=82:color=0xf5b700@0.95:t=fill",
-        f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{top_pill}':x=(w-text_w)/2:y=260:fontsize=34:fontcolor=0xFDE68A",
-        # Progress bar
-        "drawbox=x=0:y=1906:w=1080:h=14:color=0x0f172a@0.90:t=fill",
-        f"drawbox=x=0:y=1906:w={bar_w}:h=14:color=0x10b981@0.95:t=fill",
-    ]
+    if tpl == 1:
+        logo_xy = (64, 118)
+        filters = [
+            "format=yuv420p", crop,
+            "drawbox=x=0:y=0:w=1080:h=310:color=0x040812@0.60:t=fill",
+            "drawbox=x=0:y=1420:w=1080:h=500:color=0x040812@0.64:t=fill",
+            "drawbox=x=0:y=0:w=1080:h=14:color=0x0f172a@0.90:t=fill",
+            f"drawbox=x=0:y=0:w={bar_w}:h=14:color={accent_hex}@0.95:t=fill",
+            "drawbox=x=136:y=114:w=880:h=62:color=0x08131d@0.86:t=fill",
+            f"drawbox=x=136:y=114:w=8:h=62:color={accent_hex}@0.95:t=fill",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{host_badge}':x=162:y=132:fontsize=24:fontcolor=0xE2E8F0",
+            "drawbox=x=136:y=194:w=880:h=76:color=0x0b1726@0.88:t=fill",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{top_pill}':x=162:y=214:fontsize=34:fontcolor=0x7DD3FC",
+        ]
+    elif tpl == 2:
+        logo_xy = (956, 1780)
+        filters = [
+            "format=yuv420p", crop,
+            "drawbox=x=0:y=0:w=1080:h=340:color=0x090b10@0.66:t=fill",
+            "drawbox=x=0:y=1440:w=1080:h=480:color=0x090b10@0.70:t=fill",
+            "drawbox=x=60:y=128:w=960:h=86:color=0x140c06@0.90:t=fill",
+            f"drawbox=x=60:y=128:w=960:h=6:color={accent_hex}@0.95:t=fill",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{top_pill}':x=(w-text_w)/2:y=152:fontsize=36:fontcolor=0xFDE68A",
+            "drawbox=x=180:y=232:w=720:h=56:color=0x060b14@0.86:t=fill",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{host_badge}':x=(w-text_w)/2:y=248:fontsize=23:fontcolor=0xF8FAFC",
+            "drawbox=x=0:y=1906:w=1080:h=14:color=0x0f172a@0.90:t=fill",
+            f"drawbox=x=0:y=1906:w={bar_w}:h=14:color={accent_hex}@0.95:t=fill",
+        ]
+    elif tpl == 3:
+        logo_xy = (513, 108)
+        filters = [
+            "format=yuv420p", crop,
+            "drawbox=x=0:y=0:w=1080:h=290:color=0x040812@0.48:t=fill",
+            "drawbox=x=0:y=1480:w=1080:h=440:color=0x040812@0.62:t=fill",
+            "drawbox=x=140:y=182:w=800:h=72:color=0x0c1020@0.86:t=fill",
+            f"drawbox=x=140:y=182:w=800:h=3:color={accent_hex}@0.90:t=fill",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{top_pill}':x=(w-text_w)/2:y=202:fontsize=32:fontcolor=0xE9D5FF",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{host_badge}':x=(w-text_w)/2:y=268:fontsize=21:fontcolor=0xCBD5E1",
+            "drawbox=x=0:y=1906:w=1080:h=14:color=0x0f172a@0.90:t=fill",
+            f"drawbox=x=0:y=1906:w={bar_w}:h=14:color={accent_hex}@0.95:t=fill",
+        ]
+    else:
+        logo_xy = (196, 143)
+        filters = [
+            "format=yuv420p",
+            crop,
+            "drawbox=x=0:y=0:w=1080:h=360:color=0x040812@0.56:t=fill",
+            "drawbox=x=0:y=1360:w=1080:h=560:color=0x040812@0.68:t=fill",
+            "drawbox=x=180:y=136:w=720:h=68:color=0x060b14@0.88:t=fill",
+            f"drawbox=x=180:y=136:w=720:h=68:color={accent_hex}@0.70:t=2",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{host_badge}':x=276:y=156:fontsize=27:fontcolor=0xE2E8F0",
+            "drawbox=x=90:y=236:w=900:h=82:color=0x08131d@0.88:t=fill",
+            "drawbox=x=90:y=236:w=10:h=82:color=0xf5b700@0.95:t=fill",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{top_pill}':x=(w-text_w)/2:y=260:fontsize=34:fontcolor=0xFDE68A",
+            "drawbox=x=0:y=1906:w=1080:h=14:color=0x0f172a@0.90:t=fill",
+            f"drawbox=x=0:y=1906:w={bar_w}:h=14:color={accent_hex}@0.95:t=fill",
+        ]
 
     if b.get("beat_key") == "twist":
         tw_main = E.esc_dt(cfg.get("twist_main", "RECORD BROKEN"))
@@ -132,7 +177,7 @@ def _render_beat(
     has_logo = os.path.exists(os.path.join(proj, logo_badge))
     cmd = ["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(E.FPS), "-t", f"{dur:.6f}", "-i", plate_rel]
     if has_logo:
-        cmd.extend(["-i", logo_badge, "-filter_complex", f"[0:v]{vf_body}[base];[base][1:v]overlay=x=196:y=143[outv]", "-map", "[outv]"])
+        cmd.extend(["-i", logo_badge, "-filter_complex", f"[0:v]{vf_body}[base];[base][1:v]overlay=x={logo_xy[0]}:y={logo_xy[1]}[outv]", "-map", "[outv]"])
     else:
         cmd.extend(["-vf", vf_body])
 
@@ -146,9 +191,39 @@ def _render_beat(
     return out_seg
 
 
+def make_short_thumbnail(proj: str, cfg: dict, out_path: str) -> None:
+    tpl = int(cfg.get("template_id", 0)) % 4
+    p1 = cfg.get("p1_imgs", ["football_stadium_night.jpg"])
+    bg_img = cfg.get("thumbnail_img", p1[0])
+    kicker = E.esc_dt(cfg.get("thumb_kicker", "@FIFALIFE-SURAJ"))
+    line1 = E.esc_dt(cfg.get("thumb_line1", cfg.get("hook_pill", "FOOTBALL STORY")))
+    line2 = E.esc_dt(cfg.get("thumb_line2", cfg.get("twist_main", "WATCH TILL END")))
+    accent = {0: "0x10b981", 1: "0x38bdf8", 2: "0xf59e0b", 3: "0xa855f7"}[tpl]
+
+    vf = ",".join([
+        "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1",
+        "eq=contrast=1.14:saturation=1.18:brightness=-0.04",
+        "vignette=PI/4",
+        "drawbox=x=0:y=1240:w=1080:h=680:color=0x04070f@0.84:t=fill",
+        f"drawbox=x=0:y=1240:w=1080:h=8:color={accent}@0.95:t=fill",
+        f"drawbox=x=64:y=110:w=620:h=60:color={accent}@0.92:t=fill",
+        f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{kicker}':x=88:y=126:fontsize=28:fontcolor=0x040812",
+        f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{line1}':x=64:y=1310:fontsize=64:fontcolor=0xF5B700:shadowcolor=0x000000:shadowx=3:shadowy=3",
+        f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{line2}':x=64:y=1410:fontsize=50:fontcolor=0xFFFFFF:shadowcolor=0x000000:shadowx=3:shadowy=3",
+    ])
+    logo_rel = f"assets/scenes/{cfg.get('logo_img', 'channel_logo.jpg')}"
+    cmd = ["ffmpeg", "-y", "-v", "error", "-i", f"assets/scenes/{bg_img}"]
+    if os.path.exists(os.path.join(proj, logo_rel)):
+        cmd.extend(["-i", logo_rel, "-filter_complex", f"[0:v]{vf}[base];[1:v]scale=136:136:force_original_aspect_ratio=increase,crop=136:136,pad=144:144:4:4:color={accent}[logo];[base][logo]overlay=x=872:y=90[outv]", "-map", "[outv]"])
+    else:
+        cmd.extend(["-vf", vf])
+    cmd.extend(["-frames:v", "1", "-q:v", "2", out_path])
+    subprocess.run(cmd, cwd=proj, check=True)
+
+
 async def run_pipeline(cfg_path: str, out_dir: str, offline: bool = False) -> tuple[str, str]:
     with open(cfg_path, encoding="utf-8") as f:
-        cfg = json.load(f)
+        cfg = SE.enhance_short_config(json.load(f))
 
     out_dir = os.path.abspath(out_dir)
     os.makedirs(out_dir, exist_ok=True)
@@ -213,6 +288,9 @@ async def run_pipeline(cfg_path: str, out_dir: str, offline: bool = False) -> tu
         check=True,
     )
 
+    thumb_path = os.path.abspath(os.path.join(out_dir, "thumbnail.jpg"))
+    make_short_thumbnail(proj, cfg, thumb_path)
+
     meta_json = os.path.abspath(os.path.join(out_dir, "resolved_metadata.json"))
     with open(meta_json, "w", encoding="utf-8") as f:
         json.dump(
@@ -222,6 +300,9 @@ async def run_pipeline(cfg_path: str, out_dir: str, offline: bool = False) -> tu
                 "tags": cfg.get("yt_tags", []),
                 "category_id": str(cfg.get("category_id", "17")),
                 "lang": cfg.get("lang", "en"),
+                "template_id": cfg.get("template_id", 0),
+                "viewer_question": cfg.get("viewer_question", ""),
+                "thumbnail_path": thumb_path,
                 "duration_sec": round(total, 2),
                 "video_path": out_mp4,
             },

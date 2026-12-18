@@ -14,6 +14,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 import football_engine as E
+import script_enhancer as SE
 
 
 def _render_segment(
@@ -112,22 +113,59 @@ def _render_segment(
 
 
 def make_thumbnail(proj: str, cfg: dict, out_path: str) -> None:
+    tpl = int(cfg.get("template_id", 0)) % 4
     thumb_img = cfg.get("thumbnail_img", cfg["segments"][0]["img"])
     kicker = E.esc_dt(cfg.get("thumb_kicker", "FIFALIFE • FOOTBALL RECORDS"))
     line1 = E.esc_dt(cfg.get("thumb_line1", "WORLD CUP"))
     line2 = E.esc_dt(cfg.get("thumb_line2", "RECORDS REWRITTEN"))
+    accent = {0: "0x10b981", 1: "0x38bdf8", 2: "0xf59e0b", 3: "0xef4444"}[tpl]
 
-    vf = ",".join([
-        "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1",
-        "eq=contrast=1.12:saturation=1.16:brightness=-0.04",
-        "vignette=PI/4",
-        "drawbox=x=0:y=505:w=1280:h=215:color=0x04070f@0.84:t=fill",
-        "drawbox=x=0:y=505:w=1280:h=4:color=0x10b981@0.92:t=fill",
-        "drawbox=x=52:y=48:w=460:h=48:color=0xdc2626@0.95:t=fill",
-        f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{kicker}':x=74:y=60:fontsize=24:fontcolor=0xFFFFFF",
-        f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{line1}':x=52:y=520:fontsize=74:fontcolor=0xF5B700:shadowcolor=0x000000:shadowx=3:shadowy=3",
-        f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{line2}':x=52:y=612:fontsize=60:fontcolor=0xFFFFFF:shadowcolor=0x000000:shadowx=3:shadowy=3",
-    ])
+    if tpl == 1:
+        vf_list = [
+            "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1",
+            "eq=contrast=1.15:saturation=1.20:brightness=-0.04",
+            "drawbox=x=0:y=0:w=560:h=720:color=0x040812@0.84:t=fill",
+            f"drawbox=x=556:y=0:w=8:h=720:color={accent}@0.95:t=fill",
+            f"drawbox=x=40:y=56:w=460:h=52:color={accent}@0.95:t=fill",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{kicker}':x=60:y=70:fontsize=24:fontcolor=0x040812",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{line1}':x=40:y=220:fontsize=54:fontcolor=0xF5B700:shadowcolor=0x000000:shadowx=3:shadowy=3",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{line2}':x=40:y=310:fontsize=46:fontcolor=0xFFFFFF:shadowcolor=0x000000:shadowx=3:shadowy=3",
+        ]
+    elif tpl == 2:
+        vf_list = [
+            "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1",
+            "eq=contrast=1.14:saturation=1.18:brightness=-0.05",
+            "vignette=PI/3",
+            "drawbox=x=40:y=460:w=1200:h=220:color=0x070b14@0.88:t=fill",
+            f"drawbox=x=40:y=460:w=1200:h=6:color={accent}@0.95:t=fill",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{kicker}':x=72:y=486:fontsize=26:fontcolor=0xFDE68A",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{line1}':x=72:y=530:fontsize=66:fontcolor=0xFFFFFF:shadowcolor=0x000000:shadowx=3:shadowy=3",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{line2}':x=72:y=612:fontsize=50:fontcolor=0xF5B700:shadowcolor=0x000000:shadowx=3:shadowy=3",
+        ]
+    elif tpl == 3:
+        vf_list = [
+            "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1",
+            "eq=contrast=1.16:saturation=1.18:brightness=-0.06",
+            "drawbox=x=0:y=0:w=1280:h=130:color=0x04070f@0.82:t=fill",
+            "drawbox=x=0:y=515:w=1280:h=205:color=0x04070f@0.86:t=fill",
+            f"drawbox=x=0:y=126:w=1280:h=6:color={accent}@0.95:t=fill",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{kicker}':x=52:y=48:fontsize=28:fontcolor=0xFDE68A",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{line1}':x=52:y=535:fontsize=70:fontcolor=0xF5B700:shadowcolor=0x000000:shadowx=3:shadowy=3",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{line2}':x=52:y=620:fontsize=54:fontcolor=0xFFFFFF:shadowcolor=0x000000:shadowx=3:shadowy=3",
+        ]
+    else:
+        vf_list = [
+            "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1",
+            "eq=contrast=1.12:saturation=1.16:brightness=-0.04",
+            "vignette=PI/4",
+            "drawbox=x=0:y=505:w=1280:h=215:color=0x04070f@0.84:t=fill",
+            f"drawbox=x=0:y=505:w=1280:h=4:color={accent}@0.92:t=fill",
+            "drawbox=x=52:y=48:w=460:h=48:color=0xdc2626@0.95:t=fill",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{kicker}':x=74:y=60:fontsize=24:fontcolor=0xFFFFFF",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{line1}':x=52:y=520:fontsize=74:fontcolor=0xF5B700:shadowcolor=0x000000:shadowx=3:shadowy=3",
+            f"drawtext=fontfile=assets/fonts/FreeSansBold.ttf:expansion=none:text='{line2}':x=52:y=612:fontsize=60:fontcolor=0xFFFFFF:shadowcolor=0x000000:shadowx=3:shadowy=3",
+        ]
+    vf = ",".join(vf_list)
     logo_rel = f"assets/scenes/{cfg.get('logo_img', 'channel_logo.jpg')}"
     has_logo = os.path.exists(os.path.join(proj, logo_rel))
     cmd = ["ffmpeg", "-y", "-v", "error", "-i", f"assets/scenes/{thumb_img}"]
@@ -135,7 +173,7 @@ def make_thumbnail(proj: str, cfg: dict, out_path: str) -> None:
         cmd.extend([
             "-i", logo_rel,
             "-filter_complex",
-            f"[0:v]{vf}[base];[1:v]scale=132:132:force_original_aspect_ratio=increase,crop=132:132,pad=140:140:4:4:color=0xf5b700[logo];[base][logo]overlay=x=1096:y=36[outv]",
+            f"[0:v]{vf}[base];[1:v]scale=132:132:force_original_aspect_ratio=increase,crop=132:132,pad=140:140:4:4:color={accent}[logo];[base][logo]overlay=x=1096:y=36[outv]",
             "-map", "[outv]",
         ])
     else:
@@ -146,7 +184,7 @@ def make_thumbnail(proj: str, cfg: dict, out_path: str) -> None:
 
 async def run_pipeline(cfg_path: str, out_dir: str, offline: bool = False) -> tuple[str, str, str]:
     with open(cfg_path, encoding="utf-8") as f:
-        cfg = json.load(f)
+        cfg = SE.enhance_long_config(json.load(f))
 
     out_dir = os.path.abspath(out_dir)
     os.makedirs(out_dir, exist_ok=True)
