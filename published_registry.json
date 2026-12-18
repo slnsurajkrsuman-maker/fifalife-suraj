@@ -1,5 +1,17 @@
 {
   "version": 1,
   "note": "Permanent duplicate-prevention and publish-verification ledger. NEVER delete or reset this file.",
-  "records": []
+  "records": [
+    {
+      "topic_id": "fl_mbappe_22_wc_goals",
+      "mode": "short",
+      "yt_title": "Who Holds the All-Time World Cup Goal Record After 2026?",
+      "youtube_video_id": "uDZnLatd3fw",
+      "youtube_url": "https://www.youtube.com/watch?v=uDZnLatd3fw",
+      "privacy": "private",
+      "publish_verified": true,
+      "verified_via": "youtube_videos_insert_api",
+      "published_at_utc": "2026-12-18T10:33:24.595674+00:00"
+    }
+  ]
 }
