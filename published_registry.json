@@ -12,6 +12,17 @@
       "publish_verified": true,
       "verified_via": "youtube_videos_insert_api",
       "published_at_utc": "2026-12-18T10:33:24.595674+00:00"
+    },
+    {
+      "topic_id": "fl_spain_2026_world_cup",
+      "mode": "short",
+      "yt_title": "How Spain Conquered the 2026 FIFA World Cup Final",
+      "youtube_video_id": "V9VtuS3TVxk",
+      "youtube_url": "https://www.youtube.com/watch?v=V9VtuS3TVxk",
+      "privacy": "public",
+      "publish_verified": true,
+      "verified_via": "youtube_videos_insert_api",
+      "published_at_utc": "2026-12-18T10:49:26.904403+00:00"
     }
   ]
 }
