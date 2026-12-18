@@ -12,14 +12,15 @@ on:
   workflow_dispatch:
     inputs:
       privacy:
-        description: "Upload privacy status (private recommended unless Google Cloud app is audited)"
+        description: "Upload privacy status (auto uses repo variable YT_PRIVACY)"
         required: false
-        default: "private"
+        default: "auto"
         type: choice
         options:
-          - private
-          - unlisted
+          - auto
           - public
+          - unlisted
+          - private
 
 permissions:
   contents: write
@@ -65,7 +66,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          YT_PRIVACY: ${{ github.event.inputs.privacy || vars.YT_PRIVACY || 'private' }}
+          YT_PRIVACY: ${{ (github.event.inputs.privacy != '' && github.event.inputs.privacy != 'auto' && github.event.inputs.privacy) || vars.YT_PRIVACY || 'private' }}
         run: |
           python cloud_run_next.py --mode short
 
