@@ -2,13 +2,13 @@ name: Daily YouTube Shorts Cloud Automation
 
 on:
   schedule:
-    # US / Global Prime-Time Schedule for @fifalife-suraj (staggered after Channels #1 & #2)
-    # Slot 1: 15:15 UTC = 10:15 AM EST / 8:45 PM IST
-    - cron: '15 15 * * *'
-    # Slot 2: 00:15 UTC = 7:15 PM EST / 5:45 AM IST
-    - cron: '15 0 * * *'
-    # Slot 3 (Adaptive Gate >=70% retention): 03:15 UTC = 10:15 PM EST / 8:45 AM IST
-    - cron: '15 3 * * *'
+    # Profile: Global Football & FIFA Prime (India Evening + Europe + US Morning/Midday)
+    # Slot 1: 13:30 UTC (7:00 PM IST / 1:30 PM GMT / 8:30 AM EST)
+    - cron: '30 13 * * *'
+    # Slot 2: 17:30 UTC (11:00 PM IST / 5:30 PM GMT / 12:30 PM EST)
+    - cron: '30 17 * * *'
+    # Slot 3 (Adaptive Gate >=70% retention): 23:30 UTC (5:00 AM IST / 6:30 PM EST)
+    - cron: '30 23 * * *'
   workflow_dispatch:
     inputs:
       privacy:

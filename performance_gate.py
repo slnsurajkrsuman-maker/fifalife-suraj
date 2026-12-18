@@ -1,9 +1,9 @@
 """Evaluates whether today's Shorts slot should run based on audience retention & response.
 
 Reads audience_metrics.json (populated from live YouTube Analytics + live public XML feed checks).
-Slots (US Eastern / Pacific Prime Time, staggered cleanly after Channels #1 & #2):
-  - Slot 1 (~15:15 UTC = 10:15 AM EST / 7:15 AM PST) & Slot 2 (~00:15 UTC = 7:15 PM EST / 4:15 PM PST): always enabled (2/day).
-  - Slot 3 (~03:15 UTC = 10:15 PM EST / 7:15 PM PST): enabled ONLY when daily_shorts_mode == "3" OR
+Slots adapt to the active timing_profile in audience_metrics.json (default: global_football):
+  - Slot 1 & Slot 2: always enabled (baseline 2 Shorts/day).
+  - Slot 3: enabled ONLY when daily_shorts_mode == "3" OR
     ("auto" AND shorts_feed_avg_view_pct >= min_shorts_avg_view_pct AND engagement_rate_pct >= min_engagement_rate_pct).
 
 Exits 0 and prints SHOULD_RUN=true|false (or returns boolean via evaluate_slot()).
@@ -33,12 +33,25 @@ def fetch_recent_public_count(channel_id: str) -> int | None:
         return None
 
 
-def detect_slot(utc_hour: int | None = None) -> int:
+def detect_slot(utc_hour: int | None = None, profile: str = "global_football") -> int:
     if utc_hour is None:
         utc_hour = datetime.datetime.now(datetime.timezone.utc).hour
-    if 12 <= utc_hour < 20:
+    if profile == "us_americas_peak":
+        if 12 <= utc_hour < 20:
+            return 1
+        if utc_hour >= 21 or utc_hour < 2:
+            return 2
+        return 3
+    if profile == "india_asia_peak":
+        if 8 <= utc_hour < 13:
+            return 1
+        if 13 <= utc_hour < 16:
+            return 2
+        return 3
+    # global_football default: 13:30 UTC (slot 1), 17:30 UTC (slot 2), 23:30 UTC (slot 3)
+    if 10 <= utc_hour < 16:
         return 1
-    if utc_hour >= 21 or utc_hour < 2:
+    if 16 <= utc_hour < 21:
         return 2
     return 3
 
@@ -53,8 +66,9 @@ def evaluate_slot(slot: int | None = None, force: bool = False) -> tuple[bool, s
         data = json.load(f)
 
     mode = str(data.get("daily_shorts_mode", "auto")).lower()
+    profile = str(data.get("timing_profile", "global_football"))
     if slot is None:
-        slot = detect_slot()
+        slot = detect_slot(profile=profile)
 
     if slot in (1, 2):
         return True, f"Baseline slot {slot}/2 enabled (min 2 Shorts/day)."

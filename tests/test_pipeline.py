@@ -14,6 +14,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
+import audience_timing_optimizer as opt_mod  # noqa: E402
 import check_channel_alarm as alarm_mod  # noqa: E402
 import cleanup_published_storage as cleanup_mod  # noqa: E402
 import cloud_run_next as runner_mod  # noqa: E402
@@ -85,6 +86,20 @@ class TestPerformanceGateAndMonitor(unittest.TestCase):
         self.assertFalse(ok3)
         self.assertIn("2 Shorts/day", reason3)
         self.assertTrue(ok3_forced)
+        self.assertEqual(gate_mod.detect_slot(13, profile="global_football"), 1)
+        self.assertEqual(gate_mod.detect_slot(17, profile="global_football"), 2)
+        self.assertEqual(gate_mod.detect_slot(23, profile="global_football"), 3)
+
+    def test_audience_timing_optimizer_selects_top_bucket(self) -> None:
+        rows = [
+            {"utc_hour": 14, "views": 800, "engagement_pct": 8.0},
+            {"utc_hour": 15, "views": 700, "engagement_pct": 6.0},
+            {"utc_hour": 17, "views": 900, "engagement_pct": 7.0},
+            {"utc_hour": 23, "views": 120, "engagement_pct": 2.0},
+            {"utc_hour": 1, "views": 90, "engagement_pct": 1.0},
+        ]
+        profile, _ = opt_mod.choose_best_profile(rows, current_profile="us_americas_peak")
+        self.assertEqual(profile, "global_football")
 
     def test_alarm_queue_inspection(self) -> None:
         q = alarm_mod.inspect_local_queues()

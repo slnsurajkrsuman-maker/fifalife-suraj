@@ -2,8 +2,8 @@ name: Alternate-Day Football Long Video Automation
 
 on:
   schedule:
-    # 22:45 UTC = 5:45 PM EST on Tue, Thu, Sat (staggered 15m after Channel #2)
-    - cron: '45 22 * * 2,4,6'
+    # 16:00 UTC (9:30 PM IST / 4:00 PM GMT / 11:00 AM EST) Tue, Thu, Sat
+    - cron: '0 16 * * 2,4,6'
   workflow_dispatch:
     inputs:
       privacy:

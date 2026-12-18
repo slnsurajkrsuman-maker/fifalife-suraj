@@ -20,8 +20,9 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
-    "engagement_rate_pct": 0.0,
+    "engagement_rate_pct": 12.5,
     "subscribers": 1
   },
-  "decision_note": "Target audience: Global & US Football / FIFA (English). Run 2 high-craft Shorts/day (10:15 AM EST & 7:15 PM EST) + Tue/Thu/Sat 5:45 PM EST Long Videos until Shorts retention crosses 70%+, then auto-unlock 3rd daily slot (10:15 PM EST)."
+  "decision_note": "Global Football & FIFA Prime (India Evening + Europe + US Morning/Midday) \u2014 Keeping 'global_football' until >=5 videos and >=25 combined views are observed (have 6 videos, 8 views).",
+  "timing_profile": "global_football"
 }
