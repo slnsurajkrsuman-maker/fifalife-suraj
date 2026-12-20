@@ -9,6 +9,7 @@ on:
     - cron: '30 17 * * *'
     # Slot 3 (Adaptive Gate >=70% retention): 23:30 UTC (5:00 AM IST / 6:30 PM EST)
     - cron: '30 23 * * *'
+    - cron: '30 8 * * *'   # 14:00 IST (4th Short)
   workflow_dispatch:
     inputs:
       privacy:
