@@ -56,7 +56,14 @@ def enhance_short_config(cfg: dict, channel_cfg: dict | None = None) -> dict:
     if channel_cfg:
         ch.update(channel_cfg)
     out = dict(cfg)
-    beats = {k: dict(v) for k, v in cfg.get("beats", {}).items()}
+    raw_beats = cfg.get("beats", {})
+    beats_is_list = isinstance(raw_beats, list)
+    if beats_is_list:
+        beats = {b["name"]: dict(b) for b in raw_beats if isinstance(b, dict) and b.get("name")}
+    elif isinstance(raw_beats, dict):
+        beats = {k: dict(v) for k, v in raw_beats.items()}
+    else:
+        beats = {}
     lang = out.get("lang", ch.get("lang", "en"))
     channel_name = ch["channel_name"]
 
@@ -79,7 +86,10 @@ def enhance_short_config(cfg: dict, channel_cfg: dict | None = None) -> dict:
     if "cta" in beats and beats["cta"].get("text"):
         beats["cta"]["text"] = _ensure_viewer_question(beats["cta"]["text"], question, channel_name, lang)
 
-    out["beats"] = beats
+    if beats_is_list:
+        out["beats"] = [beats[b["name"]] for b in raw_beats if isinstance(b, dict) and b.get("name") in beats]
+    else:
+        out["beats"] = beats
     out.setdefault("thumb_kicker", ch["handle"].upper())
     out.setdefault("thumb_line1", (out.get("hook_pill") or out.get("yt_title", "WATCH NOW"))[:28].upper())
     out.setdefault("thumb_line2", (out.get("twist_main") or channel_name)[:30].upper())
