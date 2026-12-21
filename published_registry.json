@@ -111,6 +111,17 @@
       "publish_verified": true,
       "verified_via": "youtube_videos_insert_api",
       "published_at_utc": "2026-12-20T18:12:18.689970+00:00"
+    },
+    {
+      "topic_id": "fl_hakan_sukur_11_sec",
+      "mode": "short",
+      "yt_title": "The 10.8-Second World Cup Goal Scored Before Fans Sat Down",
+      "youtube_video_id": "lggV8t_hPFs",
+      "youtube_url": "https://www.youtube.com/watch?v=lggV8t_hPFs",
+      "privacy": "public",
+      "publish_verified": true,
+      "verified_via": "youtube_videos_insert_api",
+      "published_at_utc": "2026-12-21T14:24:19.894052+00:00"
     }
   ]
 }
