@@ -122,6 +122,17 @@
       "publish_verified": true,
       "verified_via": "youtube_videos_insert_api",
       "published_at_utc": "2026-12-21T14:24:19.894052+00:00"
+    },
+    {
+      "topic_id": "fl_arsenal_invincibles_49",
+      "mode": "short",
+      "yt_title": "Why Only One Club Owns a Golden Premier League Trophy",
+      "youtube_video_id": "5qqkiRMQPL8",
+      "youtube_url": "https://www.youtube.com/watch?v=5qqkiRMQPL8",
+      "privacy": "public",
+      "publish_verified": true,
+      "verified_via": "youtube_videos_insert_api",
+      "published_at_utc": "2026-12-21T18:11:28.160785+00:00"
     }
   ]
 }
