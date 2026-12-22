@@ -133,6 +133,17 @@
       "publish_verified": true,
       "verified_via": "youtube_videos_insert_api",
       "published_at_utc": "2026-12-21T18:11:28.160785+00:00"
+    },
+    {
+      "topic_id": "fl_ronaldo_140_ucl_goals",
+      "mode": "short",
+      "yt_title": "The Two Champions League Records Cristiano Ronaldo Still Owns",
+      "youtube_video_id": "IG9cL1ESROw",
+      "youtube_url": "https://www.youtube.com/watch?v=IG9cL1ESROw",
+      "privacy": "public",
+      "publish_verified": true,
+      "verified_via": "youtube_videos_insert_api",
+      "published_at_utc": "2026-12-22T14:25:34.245646+00:00"
     }
   ]
 }
