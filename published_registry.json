@@ -155,6 +155,17 @@
       "publish_verified": true,
       "verified_via": "youtube_videos_insert_api",
       "published_at_utc": "2026-12-22T16:49:58.950793+00:00"
+    },
+    {
+      "topic_id": "fl_brazil_5_world_cups",
+      "mode": "short",
+      "yt_title": "Why Brazil's World Cup Streak Is Unlike Any Other Nation",
+      "youtube_video_id": "8StAGK7Evn0",
+      "youtube_url": "https://www.youtube.com/watch?v=8StAGK7Evn0",
+      "privacy": "public",
+      "publish_verified": true,
+      "verified_via": "youtube_videos_insert_api",
+      "published_at_utc": "2026-12-22T18:14:28.667298+00:00"
     }
   ]
 }
