@@ -144,6 +144,17 @@
       "publish_verified": true,
       "verified_via": "youtube_videos_insert_api",
       "published_at_utc": "2026-12-22T14:25:34.245646+00:00"
+    },
+    {
+      "topic_id": "fl_long_03_premier_league_miracles",
+      "mode": "long",
+      "yt_title": "Greatest Premier League Seasons Ever: From 5000-1 to 100 Points",
+      "youtube_video_id": "KH8pzBFeqKo",
+      "youtube_url": "https://www.youtube.com/watch?v=KH8pzBFeqKo",
+      "privacy": "public",
+      "publish_verified": true,
+      "verified_via": "youtube_videos_insert_api",
+      "published_at_utc": "2026-12-22T16:49:58.950793+00:00"
     }
   ]
 }
