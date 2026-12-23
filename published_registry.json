@@ -166,6 +166,17 @@
       "publish_verified": true,
       "verified_via": "youtube_videos_insert_api",
       "published_at_utc": "2026-12-22T18:14:28.667298+00:00"
+    },
+    {
+      "topic_id": "fl_leicester_5000_to_1",
+      "mode": "short",
+      "yt_title": "How Leicester City Shocked the World at 5000-to-1 Odds",
+      "youtube_video_id": "fzN8PkeS0ok",
+      "youtube_url": "https://www.youtube.com/watch?v=fzN8PkeS0ok",
+      "privacy": "public",
+      "publish_verified": true,
+      "verified_via": "youtube_videos_insert_api",
+      "published_at_utc": "2026-12-23T14:24:57.980173+00:00"
     }
   ]
 }
