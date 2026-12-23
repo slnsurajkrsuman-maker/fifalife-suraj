@@ -177,6 +177,17 @@
       "publish_verified": true,
       "verified_via": "youtube_videos_insert_api",
       "published_at_utc": "2026-12-23T14:24:57.980173+00:00"
+    },
+    {
+      "topic_id": "fl_lewandowski_5_in_9_mins",
+      "mode": "short",
+      "yt_title": "The 9 Minutes That Broke Football: Lewandowski's 5 Goals",
+      "youtube_video_id": "CvQTkSL8PAE",
+      "youtube_url": "https://www.youtube.com/watch?v=CvQTkSL8PAE",
+      "privacy": "public",
+      "publish_verified": true,
+      "verified_via": "youtube_videos_insert_api",
+      "published_at_utc": "2026-12-23T18:13:20.965047+00:00"
     }
   ]
 }
