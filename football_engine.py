@@ -24,6 +24,7 @@ if SHARED_DIR not in sys.path:
     sys.path.insert(0, SHARED_DIR)
 
 import hk_audio as A  # noqa: E402
+import gemini_tts as GTTS  # noqa: E402
 
 FPS = 30
 SR = A.SR
@@ -202,22 +203,44 @@ async def build_audio_and_timeline(
     timeline: list[dict] = []
     cursor = 0.0
 
+    # Try consistent Gemini TTS in batches of 6 segments (1 API call per Short)
+    gemini_map: dict[int, tuple[str, list[dict], int, float]] = {}
+    if not offline and GTTS._get_api_keys():
+        vo_cache_dir = os.path.join(proj, "assets", "vo_cache")
+        os.makedirs(vo_cache_dir, exist_ok=True)
+        chunk_size = 6
+        for c_start in range(0, len(segments), chunk_size):
+            chunk = segments[c_start : c_start + chunk_size]
+            c_texts = [seg["text"] for seg in chunk]
+            c_raw = [os.path.join(vo_parts, f"gem_{c_start + j:02d}.wav") for j in range(len(chunk))]
+            g_res = GTTS.synth_batch_gemini(
+                c_texts, c_raw, vo_parts,
+                voice_name=os.environ.get("GEMINI_TTS_VOICE", GTTS.DEFAULT_GEMINI_VOICE),
+                gain=1.0,
+                batch_tag=f"s{seed}_c{c_start}",
+            )
+            if not g_res:
+                break
+            for j, (seg_cfg, raw_wav, (words, raw_dur)) in enumerate(zip(chunk, c_raw, g_res)):
+                gi = c_start + j
+                pause_after = float(seg_cfg.get("pause_after", 0.20))
+                n_frames = max(45, int(math.ceil((raw_dur + pause_after) * FPS)))
+                exact_dur = n_frames / float(FPS)
+                exact_gap = max(0.02, exact_dur - raw_dur)
+                pad_wav = os.path.join(vo_parts, f"seg_{gi:02d}_pad.wav")
+                subprocess.run(
+                    ["ffmpeg", "-y", "-v", "error", "-i", raw_wav, "-af", f"apad=pad_dur={exact_gap:.6f}", "-t", f"{exact_dur:.6f}", "-ac", "1", "-ar", str(SR), pad_wav],
+                    check=True,
+                )
+                gemini_map[gi] = (pad_wav, words, n_frames, exact_dur)
+
     for idx, b in enumerate(segments):
-        pad_wav, words, n_frames, exact_dur = await synth_segment_tts(
-            proj, idx, b, voice, offline=offline
-        )
+        if idx in gemini_map:
+            pad_wav, words, n_frames, exact_dur = gemini_map[idx]
+        else:
+            pad_wav, words, n_frames, exact_dur = await synth_segment_tts(proj, idx, b, voice, offline=offline)
         concat_files.append(pad_wav)
-        timeline.append(
-            {
-                "idx": idx,
-                "cfg": b,
-                "start": round(cursor, 4),
-                "end": round(cursor + exact_dur, 4),
-                "dur": exact_dur,
-                "n_frames": n_frames,
-                "words": words,
-            }
-        )
+        timeline.append({"idx": idx, "cfg": b, "start": round(cursor, 4), "end": round(cursor + exact_dur, 4), "dur": exact_dur, "n_frames": n_frames, "words": words})
         cursor += exact_dur
 
     list_txt = os.path.join(vo_parts, "concat_vo.txt")
