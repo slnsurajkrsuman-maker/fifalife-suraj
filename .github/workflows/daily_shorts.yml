@@ -66,11 +66,11 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
-          GEMINI_TTS_VOICE: Charon
+          GEMINI_TTS_VOICE: Puck
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          YT_PRIVACY: ${{ (github.event.inputs.privacy != '' && github.event.inputs.privacy != 'auto' && github.event.inputs.privacy) || vars.YT_PRIVACY || 'private' }}
+          YT_PRIVACY: private
         run: |
           python cloud_run_next.py --mode short
 
