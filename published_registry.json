@@ -188,6 +188,17 @@
       "publish_verified": true,
       "verified_via": "youtube_videos_insert_api",
       "published_at_utc": "2026-12-23T18:13:20.965047+00:00"
+    },
+    {
+      "topic_id": "fl_lev_yashin_only_gk",
+      "mode": "short",
+      "yt_title": "Why Only One Goalkeeper Has Ever Won the Ballon d'Or",
+      "youtube_video_id": "s2aPUVwvgDA",
+      "youtube_url": "https://www.youtube.com/watch?v=s2aPUVwvgDA",
+      "privacy": "public",
+      "publish_verified": true,
+      "verified_via": "youtube_videos_insert_api",
+      "published_at_utc": "2026-12-24T14:20:57.705932+00:00"
     }
   ]
 }

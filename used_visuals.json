@@ -1,6 +1,18 @@
 {
   "version": 1,
   "note": "Permanent unique-visual deduplication ledger for monetization safety.",
-  "urls": [],
-  "sha1s": []
+  "urls": [
+    "https://upload.wikimedia.org/wikipedia/commons/e/ed/Belgium_goalkeeper_Thibaut_Courtois_making_a_save_during_the_match_against_Brazil%2C_6_July_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/b/bc/2006_FIFA_World_Cup_-_Italy_-_Buffon%2C_Materazzi_and_Perrotta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/J%C3%BAlio_Cesar_after_Brazil_national_team_training_at_Randburg_High_School_2010-06-06.jpg/1920px-J%C3%BAlio_Cesar_after_Brazil_national_team_training_at_Randburg_High_School_2010-06-06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Goalkeeper_reflex_ball.jpg/1920px-Goalkeeper_reflex_ball.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Training_Brazilian_national_team_before_the_match_against_Croatia_at_the_FIFA_World_Cup_2014-06-11_%2817%29.jpg/1920px-Training_Brazilian_national_team_before_the_match_against_Croatia_at_the_FIFA_World_Cup_2014-06-11_%2817%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  ],
+  "sha1s": [
+    "df6fe6178b8ad49c253e710ea87f02e21433b988",
+    "a787ff9868f0250c77cbc6467883762fea5b6698",
+    "ce1401f047fceb4142e6496b52717c38b1d90fe7",
+    "96d12b3171dbc2241b7beee93738014e68e10c68",
+    "90077955cc0b582ddbeaf860fd77930419684414"
+  ]
 }
