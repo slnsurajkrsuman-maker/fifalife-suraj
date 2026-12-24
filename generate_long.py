@@ -15,6 +15,10 @@ from concurrent.futures import ThreadPoolExecutor
 
 import football_engine as E
 import script_enhancer as SE
+import sys as _sys
+if E.SHARED_DIR not in _sys.path:
+    _sys.path.insert(0, E.SHARED_DIR)
+import unique_visuals as UV
 
 
 def _render_segment(
@@ -192,6 +196,21 @@ async def run_pipeline(cfg_path: str, out_dir: str, offline: bool = False) -> tu
     os.makedirs(os.path.join(proj, "assets", "segs"), exist_ok=True)
 
     E.copy_shared_assets(proj, cfg.get("scenes_dir", "football_scenes"))
+    if not offline:
+        try:
+            _uv_map = UV.fetch_unique_images(
+                cfg,
+                [s.get("text", "") for s in cfg.get("segments", [])],
+                os.path.join(proj, "assets", "scenes"),
+                os.path.join(E.ROOT, "used_visuals.json"),
+                orient="landscape",
+                niche="football",
+            )
+            for _si, _fname in _uv_map.items():
+                if 0 <= _si < len(cfg["segments"]):
+                    cfg["segments"][_si]["img"] = _fname
+        except Exception as _exc:
+            print(f"[WARN] unique_visuals (long) skipped: {type(_exc).__name__}: {_exc}")
     total, timeline, master_wav = await E.build_audio_and_timeline(
         proj,
         cfg["segments"],
