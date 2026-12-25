@@ -216,7 +216,7 @@ def synth_batch_gemini(
     work_dir: str,
     voice_name: str | None = None,
     gain: float = 1.0,
-    style_hint: str = "deep, calm, authoritative, cinematic documentary narrator voice with crisp pacing",
+    style_hint: str = "warm, friendly, conversational tone, like explaining to a friend; natural pauses; stress key words; steady pacing; not an advertisement",
     batch_tag: str = "batch",
 ) -> list[tuple[list[dict], float]] | None:
     """Synthesize multiple narration beats in ONE Gemini TTS call and split cleanly per beat.
